@@ -341,7 +341,7 @@ func (o *OcservUserRepository) UserStatistics(ctx context.Context, id uint, date
 		Model(&models.OcservUserTrafficStatistics{}).
 		Where("ocserv_user_id = ?", id).
 		Select(`
-		DATE(ocserv_user_traffic_statistics.created_at) AS date,
+		TO_CHAR(DATE(ocserv_user_traffic_statistics.created_at), 'YYYY-MM-DD') AS date,
 		SUM(ocserv_user_traffic_statistics.rx) / 1073741824.0 AS rx,
 		SUM(ocserv_user_traffic_statistics.tx) / 1073741824.0 AS tx
 	`)

@@ -56,7 +56,8 @@ const chartData = computed<TrafficPoint[]>(() =>
   props.data
     .flatMap((item) => {
       if (!item.date) return [];
-      const timestamp = Date.parse(`${item.date}T00:00:00`);
+      // Accept both "YYYY-MM-DD" and full ISO timestamps.
+      const timestamp = Date.parse(`${item.date.slice(0, 10)}T00:00:00`);
       if (Number.isNaN(timestamp)) return [];
 
       return [

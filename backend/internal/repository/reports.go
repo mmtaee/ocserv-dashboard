@@ -73,7 +73,7 @@ func (r *ReportRepository) Statistics(ctx context.Context, dateStart, dateEnd *t
 		Model(&models.OcservUserTrafficStatistics{}).
 		Joins("JOIN ocserv_users ou ON ou.id = ocserv_user_traffic_statistics.ocserv_user_id").
 		Select(`
-		DATE(ocserv_user_traffic_statistics.created_at) AS date,
+		TO_CHAR(DATE(ocserv_user_traffic_statistics.created_at), 'YYYY-MM-DD') AS date,
 		SUM(ocserv_user_traffic_statistics.rx) / 1073741824.0 AS rx,
 		SUM(ocserv_user_traffic_statistics.tx) / 1073741824.0 AS tx
 	`).
@@ -183,7 +183,7 @@ func (r *ReportRepository) TenDaysStats(ctx context.Context) ([]models.DailyTraf
 	err := r.db.WithContext(ctx).
 		Model(&models.OcservUserTrafficStatistics{}).
 		Select(`
-		DATE(created_at) AS date,
+		TO_CHAR(DATE(created_at), 'YYYY-MM-DD') AS date,
 		SUM(rx) / 1073741824.0 AS rx,
 		SUM(tx) / 1073741824.0 AS tx`).
 		Where("created_at >= ?", start).
